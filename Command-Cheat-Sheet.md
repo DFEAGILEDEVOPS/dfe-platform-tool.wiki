@@ -11,12 +11,13 @@ oc get all |  awk '!/NAME/ {print $1}' | while read NAME ; do oc delete $NAME; d
 You add the `become-a-teacher_rsa.pub` to the GitHub project and load the corresponding private key into the oc project with:
 
 ```sh
-npm run-script dfe -- scmsecret ssh-privatekey=/Users/you/.ssh/become-a-teacher_rsa | grep "^oc
-" | bash
+npm run-script dfe -- scmsecret \
+  ssh-privatekey=/Users/you/.ssh/become-a-teacher_rsa | grep "^oc" | bash
 ```
 
 ### Create using a template and a properties yaml file
 
 ```sh
-npm run-script dfe -- -t dotnet-example.json -c test/myapp-properties.yaml | oc process -f test/dotnet-example.json --param-file=- |  oc create -f -
+npm run-script dfe -- parameters -t dotnet-example.json -c test/myapp-properties.yaml \
+ | oc process -f test/dotnet-example.json --param-file=- |  oc create -f -
 ```
