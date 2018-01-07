@@ -14,3 +14,9 @@ You add the `become-a-teacher_rsa.pub` to the GitHub project and load the corres
 npm run-script dfe -- scmsecret ssh-privatekey=/Users/you/.ssh/become-a-teacher_rsa | grep "^oc
 " | bash
 ```
+
+### Create using a template and a properties yaml file
+
+```sh
+npm run-script dfe -- -t dotnet-example.json -c test/myapp-properties.yaml | oc process -f test/dotnet-example.json --param-file=- |  oc create -f -
+```
