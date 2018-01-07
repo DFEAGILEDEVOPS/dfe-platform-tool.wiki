@@ -19,6 +19,7 @@ npm run-script dfe -- scmsecret \
 ### Create using a template and a properties yaml file
 
 ```sh
-npm run-script dfe -- parameters -t dotnet-example.json -c test/myapp-properties.yaml \
+npm run-script dfe -- parameters \
+ -t dotnet-example.json -c test/myapp-properties.yaml \
  | oc process -f test/dotnet-example.json --param-file=- |  oc create -f -
 ```
