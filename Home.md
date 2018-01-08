@@ -1,6 +1,12 @@
 # Welcome to the Dfe Platform Tool wiki
 
+## Why?
+
 See the Norwegian tax office [discussion of their OAC tool](https://skatteetaten.github.io/aurora-openshift/#aoc).  
+
+## How? 
+
+See http://blog.npmjs.org/post/118810260230/building-a-simple-command-line-tool-with-npm
 
 # Design Sketch
 
