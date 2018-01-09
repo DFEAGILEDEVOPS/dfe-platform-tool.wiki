@@ -1,12 +1,14 @@
 # Welcome to the Dfe Platform Tool wiki
 
+## What? 
+
+We want to Automated All The Things (tm) and have template driven self-service devops on a techops supported platform. 
+
 ## Why?
 
-See the Norwegian tax office [discussion of their OAC tool](https://skatteetaten.github.io/aurora-openshift/#aoc).  
+We are using product sets (VSTS, OCP, and Azure) that have a lot of features that can be used in many different ways. The [docs explain](http://kalbir-dfe-demo.readthedocs.io/en/latest/platform.html#dfe-platform-tools) that best practice, standardization, and automation is about subsetting all the possible things down into a set of good enough choices that can be iterated upon. 
 
-## How? 
-
-See http://blog.npmjs.org/post/118810260230/building-a-simple-command-line-tool-with-npm
+See the Norwegian tax office [discussion of their OAC tool](https://skatteetaten.github.io/aurora-openshift/#aoc).
 
 # Design Sketch
 
@@ -27,6 +29,9 @@ This is an early work in progress list:
 
 # iFAQ
 
+* How are these tools built? 
+  * http://blog.npmjs.org/post/118810260230/building-a-simple-command-line-tool-with-npm
+  * http://yeoman.io/authoring/
 * Why use JavaScript for the tool?
   * JavaScript is the 2nd language of ASP.NET so all the tooling is included C# dotnet core installations. For accessibility reasons we tend not to use a lot of JavaScript our apps yet it is used for progressive enhancement e.g. add a google map to the page next to an address only if JavaScript is enabled. 
   * JavaScript is now the lingua franca of web development so there are a huge number of libraries and tools available.  
