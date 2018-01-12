@@ -4,7 +4,7 @@
 yo dfe-platform-tool myproject myapp git@github.com:DFE-Digital/blah.git
 ```
 
-Note that if you add `--scmsecret` it will add that secret to the git section of the BuildConfig
+Note that if you add `--scmsecret` it will add that secret to the git section of the BuildConfig which is needed for private repos. 
 
 ### Add the tools to a project
 
@@ -21,6 +21,12 @@ Create some npm commands that run the tools:
     "ocd-create-dotnet-pgsql": "ocd parameters -t dotnet-pgsql.json -c myapp-properties.yaml  | oc process -f dotnet-pgsql.json --param-file=- |  oc create -f -",
     "ocd-scmsecret": "ls ~/.ssh/become-a-teacher_rsa | sed 's/^/ssh-privatekey=/1' | xargs ocd scmsecret  | grep '^oc' | sh"
   }
+```
+
+### Create a new project with collaborators
+
+```sh
+ocd new-project someprojectname user123 user456
 ```
 
 ### Extract parameters from an existing oc template into properties yaml format
