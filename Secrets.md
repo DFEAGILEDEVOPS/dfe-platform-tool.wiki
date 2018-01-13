@@ -22,7 +22,7 @@ When someone else pulls down the `do_not_commit_me.secret` and the files under `
 
 `git secret reveal`
 
-This will decrypt all the secret files creating the original ones locally. As the `.gitignore` file will have been updated there is no risk of the person who created the confidential file locally accidentally committing them. 
+This will decrypt all the secret files creating the original ones locally. As the `.gitignore` file will have been updated there is no risk of the person who recreated the confidential file locally accidentally committing them. 
 
 You will not be able to decrypt the file unless you have the private key that matches a public key used to encrypt the file master key. See the git-secret and gpg documentation as to how to import someone else's public key and so that you can then use `git secret tell someone@the.office.uk` to change the files in the folder `.gitsecret/` such that they will be able to `git secret reveal` all the files.  
 
