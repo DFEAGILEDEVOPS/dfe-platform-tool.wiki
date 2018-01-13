@@ -28,7 +28,7 @@ You will not be able to decrypt the file unless you have the private key that ma
 
 # Database Secrets & API Secrets
 
-One of the principles of [12-factor applications](https://12factor.net/config) is to "Store config in the environment". This allows us to create many environments easily and move software releases through them. We don't want the application itself to know about the which configuration to use when. Instead, we want it to reference environment variables by name and manage the values that are assigned to those variables independently. That way changing database connection details (such as doing a password reset) can happen without changing the software release deployed in a given environment. 
+One of the principles of [12-factor applications](https://12factor.net/config) is to "Store config in the environment". This allows us to create many environments easily and move software releases through them. We don't want the application itself to know about which configuration to use when. Instead, we want it to reference environment variables by name and manage the values that are assigned to those variables independently. That way changing database connection details (such as doing a password reset) can happen without changing the software release deployed in a given environment. 
 
 We use OpenShift templates to manage the loading of secret values into a given application. Applications run inside pods. Pods are immutable. This means that the secret is set onto the deployment that will create the pods.  Here is a quick run through of how this is setup in a working template:  
 
