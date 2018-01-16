@@ -26,6 +26,8 @@ This will decrypt all the secret files creating the original ones locally. As th
 
 You will not be able to decrypt the file unless you have the private key that matches a public key used to encrypt the file master key. See the git-secret and gpg documentation as to how to import someone else's public key and so that you can then use `git secret tell someone@the.office.uk` to change the files in the folder `.gitsecret/` such that they will be able to `git secret reveal` all the files.  
 
+**Note** that if you have a branch per environment strategy you may end up with a `database.secret` in the production branch that you don't want to overwrite when you merge up changes into that branch. Since you shouldn't be committing logic onto the production branch directly (only changes to the database secrets) you can simply use `git merge -X ours ...` to keep the secret files on the production branch unchanged by the code merge. 
+
 # Database Secrets & API Secrets
 
 OpenShift stores confidential information is loaded into a [Secret](https://docs.openshift.com/online/dev_guide/secrets.html). The value of the secret is then referenced in the object that creates the pods that run the application. The pod then sets the project-specific value of the secret as an environment variable ("env var") with the correct key such as `DATABASE_PASSWORD`. We use OpenShift templates to define applications and the way that they are deployed, run and accessed. Here is a quick run through of a template that shows how a database password is set-up in a working template:  
