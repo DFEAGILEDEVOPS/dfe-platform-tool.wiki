@@ -18,9 +18,40 @@ Create some npm commands that run the tools:
 
 ```sh
   "scripts": {
-    "ocd-create-dotnet-pgsql": "ocd parameters -t dotnet-pgsql.json -c myapp-properties.yaml  | oc process -f dotnet-pgsql.json --param-file=- |  oc create -f -",
-    "ocd-scmsecret": "ls ~/.ssh/become-a-teacher_rsa | sed 's/^/ssh-privatekey=/1' | xargs ocd scmsecret  | grep '^oc' | sh"
-  }
+    "ocd-scmsecret": "ls ~/.ssh/become-a-teacher_rsa | sed 's/^/ssh-privatekey=/1' | xargs ocd scmsecret  | grep '^oc' | sh",
+    "ocd-create-dotnet-dbaas": "cat search-and-compare-properties.yaml dbaas-properties.yaml > dbaas.tmp ; ocd parameters -t dotnet-dbaas -c dbaas.tmp | oc process -f dotnet-dbaas.json --param-file=-  |  oc create -f - ; rm dbaas.tmp",
+    "ocd-status": "oc project ; git status | fgrep 'On branch'",
+    "ocd-switch": "git checkout $OCD_BRANCH ; oc project $OCD_PROJECT; git secret list | xargs rm ; git secret reveal"
+  },
+```
+
+Now you can switch between branches and projects with these command: 
+
+```sh
+# branch master points at bat-development
+OCD_BRANCH=master OCD_PROJECT=bat-development npm run-script ocd-switch
+# branch bat-staging points at bat-staging
+OCD_BRANCH=bat-staging OCD_PROJECT=bat-staging npm run-script ocd-switch
+# branch bat-production points at bat-production
+OCD_BRANCH=bat-staging OCD_PROJECT=bat-staging npm run-script ocd-switch
+```
+
+Check which branch and oc project you are pointing at with: 
+
+```sh
+npm run-script ocd-status
+```
+ 
+Load the bat SSH key for github into the current oc project with: 
+
+```sh
+npm run-script ocd-scmsecret
+```
+
+Run the current templates into the project. Don't forget to "git secret reveal" and check the are correct!
+
+```sh
+npm run-script ocd-create-dotnet-dbaas
 ```
 
 ### Create a new project with collaborators
