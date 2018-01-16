@@ -44,6 +44,7 @@ oc process --parameters -f test/dotnet-example.json | sed $'s/   */\t/g' \
 TODO wrap this command with a script that asks you to confirm the name of the current project oc is logged into to prevent accidentally nuking the wrong project
 
 ```sh
+# note this doesnt delete secrets - which is a good thing! - manually delete them from the webui resources section
 oc get all |  awk '!/NAME/ {print $1}' | while read NAME ; \
   do oc delete $NAME; done
 ```
